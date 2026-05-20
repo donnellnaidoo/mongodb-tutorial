@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Add user to the database</h1>
+
+    <input type="text" id="name" placeholder="Name">
+    <input type="email" id="email" placeholder="Email">
+    <button onclick="addUser()">Add User</button>
+
+    <h1>Users in the system: </h1>\
+    <ul id="list">
+
+    </ul>
+</body>
+<script>
+    async function addUser() {
+        let name = document.getElementById('name').value;
+        let email = document.getElementById('email').value;
+
+        let response = await fetch('http://localhost:3000/add-user', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ name, email })
+        });
+
+        let data = await response.json();
+        console.log(data);
+    }
+
+    async function fetchUsers(){
+        let response = await fetch('http://localhost:3000/get-users');
+        let data = await response.json();
+
+        const list = document.getElementById('list');
+        list.innerHTML = '';
+        data.forEach(user => {
+            const li = document.createElement('li');
+            li.textContent = `${user.name} - ${user.email}`;
+            list.appendChild(li);
+        });
+        console.log(data);
+    }
+
+    fetchUsers();
+
+</script>
+</html>
